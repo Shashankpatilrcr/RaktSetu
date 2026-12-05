@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --bg-blush: #FFF8F7;
+  --crimson: #D91E3F;
+  --maroon: #3B0A16;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background-color: #FFF8F7;
+  color: #3B0A16;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm blush light scene & optional dark mode */
+.bg-scene {
+  background: radial-gradient(circle at 12% 10%, rgba(255, 224, 230, 0.75) 0%, transparent 45%),
+              radial-gradient(circle at 88% 22%, rgba(254, 205, 211, 0.55) 0%, transparent 42%),
+              radial-gradient(circle at 50% 88%, rgba(255, 235, 238, 0.7) 0%, transparent 50%),
+              #FFF8F7;
+  color: #3B0A16;
+  position: relative;
+}
+
+.bg-scene.dark-mode {
+  background: linear-gradient(135deg, #240710 0%, #3b0a16 45%, #581022 100%);
+  color: #fff5f6;
+}
+
+.blob {
+  position: fixed;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft glassmorphism cards with 24-32px rounded corners & red-tinted shadows */
+.glass {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(217, 30, 63, 0.12);
+  box-shadow: 0 12px 36px -6px rgba(217, 30, 63, 0.08), 0 4px 12px rgba(59, 10, 22, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-radius: 26px;
+}
+
+.dark-mode .glass {
+  background: rgba(45, 10, 20, 0.72);
+  border: 1px solid rgba(255, 180, 195, 0.16);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  color: #fff5f6;
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(217, 30, 63, 0.14);
+  box-shadow: 0 10px 30px -6px rgba(217, 30, 63, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+}
+
+.dark-mode .glass-strong {
+  background: rgba(36, 7, 16, 0.86);
+  border: 1px solid rgba(255, 180, 195, 0.18);
+  color: #fff5f6;
+}
+
+/* 3D tilt helpers */
+.tilt-wrap { perspective: 1200px; }
+.tilt { transition: transform 0.25s ease, box-shadow 0.25s ease; transform-style: preserve-3d; }
+
+/* Leaflet map container */
+.leaflet-container { border-radius: 24px; z-index: 1; }
+
+/* Skeleton loader */
+.skel { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+
+/* Countdown ring & voice wave */
+.count-ring { transform: rotate(-90deg); }
+.wave span { display: inline-block; width: 4px; margin-right: 3px; border-radius: 2px; background: #D91E3F; animation: wave 0.9s ease-in-out infinite; }
+.wave span:nth-child(2n) { animation-delay: 0.15s; }
+.wave span:nth-child(3n) { animation-delay: 0.3s; }
+@keyframes wave { 0%,100% { height: 8px; } 50% { height: 22px; } }
+
+/* Liquid wave inside blood bags */
+@keyframes liquidWave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-liquid-wave {
+  animation: liquidWave 4.5s linear infinite;
+}
+
+/* Heartbeat CTA & marker pulse */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 30, 63, 0.45); }
+  14% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(217, 30, 63, 0); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.025); box-shadow: 0 0 0 14px rgba(217, 30, 63, 0); }
+}
+.animate-heartbeat {
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+/* ECG line draw */
+@keyframes ecgDash {
+  0% { stroke-dashoffset: 600; }
+  100% { stroke-dashoffset: 0; }
+}
+.animate-ecg {
+  stroke-dasharray: 600;
+  animation: ecgDash 3.2s linear infinite;
+}
+
+/* Droplet ripple button */
+.btn-droplet {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.btn-droplet:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -4px rgba(217, 30, 63, 0.35);
+}
+.btn-droplet:active {
+  transform: scale(0.98);
+}
+
+/* Leaflet pulsing marker */
+.rakt-pulse-marker {
+  position: relative;
+}
+.rakt-pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid #D91E3F;
+  animation: raktRing 1.8s ease-out infinite;
+}
+@keyframes raktRing {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, nav, .no-print { display: none !important; }
+  body, .bg-scene { background: #ffffff !important; color: #111827 !important; }
+  .glass { box-shadow: none !important; border: 1px solid #e5e7eb !important; background: #ffffff !important; }
+}
